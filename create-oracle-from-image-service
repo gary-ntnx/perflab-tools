@@ -1,0 +1,31 @@
+VMNAME=Oracle-19-SIHA-vm1
+VM_VLAN=DHCP161
+VM_MEM=16G
+VM_CPUS=8
+VM_NUMA_NODES=1
+CVMIP=test77-1
+ACLI=/usr/local/nutanix/bin/acli
+
+#
+#  The image AWS-SQL-Large-IDX-* has 10K Database initial load dataset.  This has been deleted
+#  from the perflab filer because I ran out of space.
+#
+
+ ssh $CVMIP $ACLI vm.create $VMNAME memory=$VM_MEM num_vcpus=$VM_CPUS num_cores_per_vcpu=1 num_vnuma_nodes=$VM_NUMA_NODES
+ ssh $CVMIP $ACLI vm.nic_create $VMNAME network=$VM_VLAN
+#C-Drive (Boot)
+ ssh $CVMIP $ACLI vm.disk_create $VMNAME  clone_from_image=Oracle-19.0-SIHA-IDX-0 bus=scsi index=0
+#E-Drive 
+ ssh $CVMIP $ACLI vm.disk_create $VMNAME  clone_from_image=Oracle-19.0-SIHA-IDX-1 bus=scsi index=1
+#F-Drive
+ ssh $CVMIP $ACLI vm.disk_create $VMNAME  clone_from_image=Oracle-19.0-SIHA-IDX-2 bus=scsi index=2
+#G-Drive
+ ssh $CVMIP $ACLI vm.disk_create $VMNAME  clone_from_image=Oracle-19.0-SIHA-IDX-3 bus=scsi index=3
+#H-Drive
+ ssh $CVMIP $ACLI vm.disk_create $VMNAME  clone_from_image=Oracle-19.0-SIHA-IDX-4 bus=scsi index=4
+#
+#  Turn it on
+#
+ ssh $CVMIP $ACLI vm.on $VMNAME
+#
+#  Here we need to connect to the SQLServer and restort the data....:q

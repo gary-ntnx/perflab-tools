@@ -1,0 +1,17 @@
+# Create Image service disks for large (1T) SQL data drives pulling
+# Images from the perflab HTTP endpoint
+
+CVMIP=test77-1
+ACLI=/usr/local/nutanix/bin/acli
+
+CTR=default-container-56835609706114
+FILERDIR=http://phx-it-filer-hoth-prod-1.corp.nutanix.com/era-testing/oracle_database/qcow-images/TEMPLATE_ORCL19C_OEL77
+FILERDIR=http://phx-it-filer-hoth-prod-1.corp.nutanix.com/era-testing/oracle_database/qcow-images/TEMPLATE_ORACLE19C_RHEL83ASMLIB
+
+ssh $CVMIP $ACLI image.create Oracle-19.7-SIHA-IDX-0 image_type=kDiskImage source_url=$FILERDIR/ora19alib_rl83_0.qcow2 container=$CTR
+ssh $CVMIP $ACLI image.create Oracle-19.7-SIHA-IDX-1 image_type=kDiskImage source_url=$FILERDIR/ora19alib_rl83_1.qcow2 container=$CTR
+ssh $CVMIP $ACLI image.create Oracle-19.7-SIHA-IDX-2 image_type=kDiskImage source_url=$FILERDIR/ora19alib_rl83_2.qcow2 container=$CTR
+ssh $CVMIP $ACLI image.create Oracle-19.7-SIHA-IDX-3 image_type=kDiskImage source_url=$FILERDIR/ora19alib_rl83_3.qcow2 container=$CTR
+ssh $CVMIP $ACLI image.create Oracle-19.7-SIHA-IDX-4 image_type=kDiskImage source_url=$FILERDIR/ora19alib_rl83_4.qcow2 container=$CTR
+ssh $CVMIP $ACLI image.create Oracle-19.7-SIHA-IDX-5 image_type=kDiskImage source_url=$FILERDIR/ora19alib_rl83_5.qcow2 container=$CTR
+ssh $CVMIP $ACLI image.create Oracle-19.7-SIHA-IDX-6 image_type=kDiskImage source_url=$FILERDIR/ora19alib_rl83_6.qcow2 container=$CTR
